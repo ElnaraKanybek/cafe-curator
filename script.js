@@ -1,4 +1,4 @@
-const apiKey = "AIzaSyBX66DB6EElkr4QXn0jTvi-EF5T8EW6IjE";
+const apiKey = "YOUR_GOOGLE_PLACES_API_KEY";
 
 function getLocation() {
     const cache = JSON.parse(
