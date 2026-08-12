@@ -4,7 +4,7 @@ By [Elnara Kanybek](https://github.com/ElnaraKanybek)
  
 A swipeable cafe-discovery app — find cafes near you and swipe right to save the ones you like.
  
-Go to demo: [Webpage Demo](https://github.com/your-username/cafe-curator#-screenshots) (click here)
+Go to demo: [Webpage Demo](https://github.com/ElnaraKanybek/cafe-curator#-screenshots) (click here)
  
 ## 🗺️ Overview
  
