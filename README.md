@@ -1,4 +1,4 @@
-# Cafe Curator ☕️
+# Cafe Curator 🥐 ☕️  ~
  
 By [Elnara Kanybek](https://github.com/ElnaraKanybek)
  
