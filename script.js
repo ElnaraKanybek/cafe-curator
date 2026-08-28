@@ -54,22 +54,7 @@ async function useLocation(lat, lng) {
     };
 
     try {
-        const response = await fetch(endpoint, {
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json",
-                "X-Goog-Api-Key": apiKey,
-
-                "X-Goog-FieldMask":
-                    "places.id," +
-                    "places.displayName," +
-                    "places.rating," +
-                    "places.photos"
-            },
-
-            body: JSON.stringify(requestBody)
-        });
+        const response = await fetch(`/api/places?action=search&lat=${lat}&lng=${lng}`);
 
         if (!response.ok) {
             const errorText = await response.text();
@@ -139,8 +124,7 @@ function displayCards(cafes) {
 
             const photoName = cafe.photos[0].name;
 
-            imgUrl =
-                `https://places.googleapis.com/v1/${photoName}/media?maxWidthPx=400&key=${apiKey}`;
+            imgUrl = `/api/places?action=photo&photoName=${encodeURIComponent(cafe.photos[0].name)}`;
         }
 
 
@@ -263,13 +247,10 @@ async function showSaved() {
         let imgUrl = "https://placehold.co/400x250?text=No+Image";
 
         try {
-            const res = await fetch(
-                `https://places.googleapis.com/v1/places/${cafe.place_id}?fields=photos`,
-                { headers: { "X-Goog-Api-Key": apiKey } }
-            );
+            const res = await fetch(`/api/places?action=details&placeId=${cafe.place_id}`); 
             const data = await res.json();
             if (data.photos && data.photos.length > 0) {
-                imgUrl = `https://places.googleapis.com/v1/${data.photos[0].name}/media?maxWidthPx=400&key=${apiKey}`;
+                imgUrl = `/api/places?action=photo&photoName=${encodeURIComponent(cafe.photos[0].name)}`;
             }
         } catch (e) {
             console.error("Photo fetch failed:", e);
