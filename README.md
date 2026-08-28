@@ -6,7 +6,7 @@ A swipeable cafe-discovery app — find cafes near you and swipe right to save t
  
 Go to demo: [Webpage Demo](https://github.com/ElnaraKanybek/cafe-curator#-screenshots) (click here)
  
-## 🗺️ Overview
+##  Overview
  
 - [Core Functionality](#core-functionality)
 - [Tech Stack](#️-tech-stack)
@@ -17,12 +17,12 @@ Go to demo: [Webpage Demo](https://github.com/ElnaraKanybek/cafe-curator#-screen
 - [Credits](#credits)
 ## Core Functionality
  
-- 📍 **Location-aware search** — requests the user's geolocation and finds cafes within a 3km radius
-- ⏱️ **Location caching** — caches coordinates in `localStorage` for 10 minutes to avoid re-prompting on every visit
-- 🃏 **Swipeable cards** — cafes appear as a fanned card stack; swipe right to save, swipe left to skip
-- 💾 **Persistent saved list** — saved cafes are stored in `localStorage` and viewable anytime via "Show Saved Cafes"
-- 🖼️ **Graceful photo fallback** — displays a placeholder image if a cafe has no photo
-- ⭐ **At-a-glance info** — each card shows the cafe's name and rating
+-  **Location-aware search** — requests the user's geolocation and finds cafes within a 3km radius
+-  **Location caching** — caches coordinates in `localStorage` for 10 minutes to avoid re-prompting on every visit
+-  **Swipeable cards** — cafes appear as a fanned card stack; swipe right to save, swipe left to skip
+-  **Persistent saved list** — saved cafes are stored in `localStorage` and viewable anytime via "Show Saved Cafes"
+-  **Graceful photo fallback** — displays a placeholder image if a cafe has no photo
+-  **At-a-glance info** — each card shows the cafe's name and rating
 ## 🛠️ Tech Stack
  
 - HTML5 / CSS3
