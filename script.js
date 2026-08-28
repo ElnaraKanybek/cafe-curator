@@ -1,4 +1,4 @@
-const apiKey = "YOUR_GOOGLE_PLACES_API_KEY";
+const apiKey = "AIzaSyAkfL5Lt1I3iY5AM_kFDvrxQLT-z82SASw";
 
 function getLocation() {
     const cache = JSON.parse(
@@ -150,8 +150,6 @@ function displayCards(cafes) {
 
             place_id: cafe.id,
 
-            photo: imgUrl,
-
             rating: rating
         };
 
@@ -249,54 +247,41 @@ function saveCafe(cafeJSON) {
 }
 
 
-function showSaved() {
+async function showSaved() {
 
-    const container =
-        document.querySelector(".cards");
-
+    const container = document.querySelector(".cards");
     container.innerHTML = "";
 
+    const saved = JSON.parse(localStorage.getItem("savedCafes") || "[]");
 
-    const saved = JSON.parse(
-        localStorage.getItem("savedCafes") || "[]"
-    );
-
-
-    // No saved cafes
     if (saved.length === 0) {
-
-        container.innerHTML =
-            "<p>No saved cafes yet 😢</p>";
-
+        container.innerHTML = "<p>No saved cafes yet 😢</p>";
         return;
     }
 
+    for (const cafe of saved) {
+        let imgUrl = "https://placehold.co/400x250?text=No+Image";
 
-    // Display saved cafes
-    saved.forEach(cafe => {
+        try {
+            const res = await fetch(
+                `https://places.googleapis.com/v1/places/${cafe.place_id}?fields=photos`,
+                { headers: { "X-Goog-Api-Key": apiKey } }
+            );
+            const data = await res.json();
+            if (data.photos && data.photos.length > 0) {
+                imgUrl = `https://places.googleapis.com/v1/${data.photos[0].name}/media?maxWidthPx=400&key=${apiKey}`;
+            }
+        } catch (e) {
+            console.error("Photo fetch failed:", e);
+        }
 
-        const card =
-            document.createElement("div");
-
-        card.className =
-            "location-card";
-
-
+        const card = document.createElement("div");
+        card.className = "location-card";
         card.innerHTML = `
-            <img
-                src="${cafe.photo}"
-                alt="${cafe.name}"
-            />
-
+            <img src="${imgUrl}" alt="${cafe.name}" />
             <h3>${cafe.name}</h3>
-
-            <p>
-                ⭐️ Rating: ${cafe.rating}
-            </p>
+            <p>⭐️ Rating: ${cafe.rating}</p>
         `;
-
-
         container.appendChild(card);
-
-    });
+    }
 }
