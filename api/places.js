@@ -14,7 +14,7 @@ export default async function handler(req, res) {
           "X-Goog-FieldMask": "places.id,places.displayName,places.rating,places.photos"
         },
         body: JSON.stringify({
-          includedTypes: ["cafe"],
+          includedTypes: ["cafe"], 
           maxResultCount: 20,
           locationRestriction: {
             circle: { center: { latitude: Number(lat), longitude: Number(lng) }, radius: 3000 }

@@ -1,4 +1,3 @@
-const apiKey = "AIzaSyAkfL5Lt1I3iY5AM_kFDvrxQLT-z82SASw";
 
 function getLocation() {
     const cache = JSON.parse(
