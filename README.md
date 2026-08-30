@@ -4,9 +4,10 @@ By [Elnara Kanybek](https://github.com/ElnaraKanybek)
  
 A swipeable cafe-discovery app — find cafes near you and swipe right to save the ones you like.
  
-Go to demo: [Webpage Demo](https://github.com/ElnaraKanybek/cafe-curator#-screenshots) (click here)
+🔗 **[Live Demo](https://cafe-curator.vercel.app)** — try it yourself
+Go to demo: [Webpage Demo](#-screenshots) (screenshots)
  
-##  Overview
+## Overview
  
 - [Core Functionality](#core-functionality)
 - [Tech Stack](#️-tech-stack)
@@ -17,23 +18,26 @@ Go to demo: [Webpage Demo](https://github.com/ElnaraKanybek/cafe-curator#-screen
 - [Credits](#credits)
 ## Core Functionality
  
--  **Location-aware search** — requests the user's geolocation and finds cafes within a 3km radius
--  **Location caching** — caches coordinates in `localStorage` for 10 minutes to avoid re-prompting on every visit
--  **Swipeable cards** — cafes appear as a fanned card stack; swipe right to save, swipe left to skip
--  **Persistent saved list** — saved cafes are stored in `localStorage` and viewable anytime via "Show Saved Cafes"
--  **Graceful photo fallback** — displays a placeholder image if a cafe has no photo
--  **At-a-glance info** — each card shows the cafe's name and rating
+- **Location-aware search** — requests the user's geolocation and finds cafes within a 3km radius
+- **Location caching** — caches coordinates in `localStorage` for 10 minutes to avoid re-prompting on every visit
+- **Swipeable cards** — cafes appear as a fanned card stack; swipe right to save, swipe left to skip
+- **Persistent saved list** — saved cafes are stored in `localStorage` and viewable anytime via "Show Saved Cafes"
+- **Graceful photo fallback** — displays a placeholder image if a cafe has no photo
+- **At-a-glance info** — each card shows the cafe's name and rating
 ## 🛠️ Tech Stack
  
 - HTML5 / CSS3
 - Vanilla JavaScript
-- [Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/op-overview) — `searchNearby` endpoint for cafe data and photos
+- [Google Places API (New)](https://developers.google.com/maps/documentation/places/web-service/op-overview) — `searchNearby` endpoint for cafe data and photos, proxied through a Vercel serverless function to keep the API key server-side
 - [Hammer.js](https://hammerjs.github.io/) for swipe gesture recognition
 - Google Fonts — Fraunces & Quicksand
+- Vercel (hosting + serverless API route)
 ## Project Structure
  
 ```
 cafe-curator/
+├── api/
+│   └── places.js   # Serverless proxy — keeps the Google API key server-side
 ├── index.html      # Page markup
 ├── styles.css      # Styles (swipe-stack layout, saved-cafes grid)
 └── script.js       # App logic (geolocation, API calls, swipe handling, localStorage)
@@ -46,27 +50,13 @@ images/
  
 ## Getting Started
  
-1. Clone the repo:
-```
-git clone https://github.com/your-username/cafe-curator.git
-cd cafe-curator
-```
+No setup needed — just visit the **[Live Demo](https://cafe-curator.vercel.app)**:
  
-2. Get a Google Places API key:
-   - Create a project in the [Google Cloud Console](https://console.cloud.google.com/)
-   - Enable the **Places API (New)**
-   - Generate an API key and restrict it to your domain
-3. Add your API key to the top of `script.js`:
-```js
-const apiKey = "YOUR_API_KEY_HERE";
-```
+1. Click **Find Cafes Near Me** and allow location access.
+2. Swipe right to save a cafe, swipe left to skip it.
+3. Click **Show Saved Cafes** anytime to see your saved list.
+The Google Places API key is handled server-side via a Vercel serverless function (`api/places.js`), so there's nothing to configure on your end.
  
-4. Serve the project with a local static server, or simply open `index.html` in a browser:
-```
-npx serve .
-```
- 
-5. Click **Find Cafes Near Me**, allow location access, and start swiping. Click **Show Saved Cafes** anytime to see your saved list.
 ## ✨ Screenshots
  
 **Finding Cafes:**
@@ -90,9 +80,9 @@ All saved cafes are displayed in a responsive grid with their photo and rating.
 ## Troubleshooting
  
 - Make sure location access is allowed in your browser for the site to find nearby cafes.
-- If cafes aren't loading, check the browser console — a `403`/`404` usually means the API key isn't restricted correctly or the Places API (New) isn't enabled.
+- If cafes aren't loading, check the browser console — a `400`/`403` from `/api/places` usually means `GOOGLE_PLACES_API_KEY` isn't set correctly in your environment, or the Places API (New) isn't enabled on that key's project.
 - Cached location expires after 10 minutes; clear `localStorage` if you want to force a fresh location lookup.
+- Saved cafes are stored per-browser via `localStorage` — they won't sync across devices or appear for other visitors.
 ## Credits
  
 Cafe data and photos provided by the [Google Places API](https://developers.google.com/maps/documentation/places/web-service/op-overview). Swipe gestures powered by [Hammer.js](https://hammerjs.github.io/).
- 
