@@ -43,8 +43,13 @@ export default async function handler(req, res) {
       const { placeId } = req.query;
 
       const response = await fetch(
-        `https://places.googleapis.com/v1/places/${placeId}?fields=photos`,
-        { headers: { "X-Goog-Api-Key": apiKey } }
+        `https://places.googleapis.com/v1/places/${placeId}`,
+        { 
+          headers: { 
+            "X-Goog-Api-Key": apiKey,
+            "X-Goog-FieldMask": "photos" 
+          } 
+        }
       );
 
       const data = await response.json();

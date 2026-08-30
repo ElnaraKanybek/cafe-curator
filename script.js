@@ -249,7 +249,7 @@ async function showSaved() {
             const res = await fetch(`/api/places?action=details&placeId=${cafe.place_id}`); 
             const data = await res.json();
             if (data.photos && data.photos.length > 0) {
-                imgUrl = `/api/places?action=photo&photoName=${encodeURIComponent(cafe.photos[0].name)}`;
+                imgUrl = `/api/places?action=photo&photoName=${encodeURIComponent(data.photos[0].name)}`;
             }
         } catch (e) {
             console.error("Photo fetch failed:", e);
