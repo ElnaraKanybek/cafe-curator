@@ -1,14 +1,13 @@
-# Cafe Curator 🥐 ☕️  ~
+# Cafe Curator 🥐 ☕️ 
  
 By [Elnara Kanybek](https://github.com/ElnaraKanybek)
  
-A swipeable cafe-discovery app — find cafes near you and swipe right to save the ones you like.
- 
-🔗 **[Live Demo](https://cafe-curator.vercel.app)** — try it yourself
-Go to demo: [Webpage Demo](#-screenshots) (screenshots)
+A swipeable cafe-discovery app for anyone who's tired of scrolling through map listings to find somewhere new to study or grab a coffee. Find cafes near you, swipe right to save the ones you like, and come back to your list later.
+
+🔗 **[Live Demo](https://cafe-curator.vercel.app)** · 📸 [Screenshots](#-screenshots)
  
 ## Overview
- 
+- [Why I Built This](#why-i-built-this)
 - [Core Functionality](#core-functionality)
 - [Tech Stack](#️-tech-stack)
 - [Project Structure](#project-structure)
@@ -16,6 +15,11 @@ Go to demo: [Webpage Demo](#-screenshots) (screenshots)
 - [Webpage Demo](#-screenshots)
 - [Troubleshooting](#troubleshooting)
 - [Credits](#credits)
+
+## Why I Built This
+
+I'm always looking for new cafes to study at, and map apps make it feel like a chore. I wanted finding one to feel as quick and fun as swiping through cards.
+
 ## Core Functionality
  
 - **Location-aware search** — requests the user's geolocation and finds cafes within a 3km radius
@@ -55,7 +59,19 @@ No setup needed — just visit the **[Live Demo](https://cafe-curator.vercel.app
 1. Click **Find Cafes Near Me** and allow location access.
 2. Swipe right to save a cafe, swipe left to skip it.
 3. Click **Show Saved Cafes** anytime to see your saved list.
-The Google Places API key is handled server-side via a Vercel serverless function (`api/places.js`), so there's nothing to configure on your end.
+
+### Run it locally
+
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/ElnaraKanybek/cafe-curator.git
+   cd cafe-curator
+   ```
+2. Get a Google Places API key with the **Places API (New)** enabled, and add it as an environment variable named `GOOGLE_PLACES_API_KEY`. For example, put it in a `.env` file or set it in Vercel.
+3. Run it with the Vercel CLI so the serverless function works:
+   ```bash
+   npx vercel dev
+   ```
  
 ## ✨ Screenshots
  
